@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import subprocess
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
@@ -33,19 +34,43 @@ def commits(repo, start, end):
                 yield sha, change['message'].partition('\n')[0].strip()
 
 
+GROUPS = {
+    '호환성 변경': (),
+    '새 기능': ('feat',),
+    '수정·성능': ('fix', 'perf', 'revert'),
+    '문서': ('docs',),
+    '검증·유지보수': ('test', 'ci', 'build', 'chore', 'style', 'refactor'),
+    '기타': (),
+}
+
+
+def category(subject):
+    prefix = re.match(r'([a-z]+)(?:\([^)]+\))?(!?): ', subject, re.IGNORECASE)
+    if prefix:
+        if prefix[2]:
+            return '호환성 변경'
+        for label, types in GROUPS.items():
+            if prefix[1].lower() in types:
+                return label
+    return '기타'
+
+
 def notes(projects, start, end):
     lines = ['# INHA OSS · 릴리스 노트 초안', '',
              f'UTC {start:%Y-%m-%d %H:%M} 이상 ~ {end:%Y-%m-%d %H:%M} 미만 · main 커밋 기준 · 미게시']
     for repo in projects:
         base = f'https://github.com/inha-oss/{repo}'
         lines.extend(['', f'## [{repo}]({base})', ''])
-        changes = list(commits(repo, start, end))
-        if not changes:
+        groups = {label: [] for label in GROUPS}
+        for sha, subject in commits(repo, start, end):
+            # Keep markup and mentions inside a single code span, including lone CRs.
+            title = ' '.join(subject.replace('`', '′').splitlines()) or '제목 없음'
+            groups[category(subject)].append(f'- [{sha[:10]}]({base}/commit/{sha}) · `{title}`')
+        if not any(groups.values()):
             lines.append('이 기간의 변경이 없습니다.')
-        for sha, subject in changes:
-            # Commit titles are untrusted: keep markup and mentions inside a code span.
-            title = subject.replace('`', '′') or '제목 없음'
-            lines.append(f'- [{sha[:10]}]({base}/commit/{sha}) · `{title}`')
+        for label, entries in groups.items():
+            if entries:
+                lines.extend([f'### {label} ({len(entries)})', '', *entries, ''])
     return '\n'.join(lines)
 
 
