@@ -42,9 +42,11 @@ class Document(HTMLParser):
         attrs = dict(attrs)
         if 'id' in attrs:
             self.anchors.add(attrs['id'])
+        if tag == 'img' and not (attrs.get('alt') or '').strip():
+            raise ValueError(f'Image without alternative text: {attrs.get("src")}')
         if tag in ('a', 'img'):
             attr = 'href' if tag == 'a' else 'src'
-            if attr in attrs:
+            if (attrs.get(attr) or '').strip():
                 self.links.append(attrs[attr])
             elif tag == 'img':
                 raise ValueError('Image without a source')
