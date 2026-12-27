@@ -1,6 +1,8 @@
-# 미션·비전·핵심 가치 초안
+# 02. 미션·비전·핵심 가치
 
-**운영 정책 02 · 검토용 · 미시행** — INHA OSS의 운영 제안입니다. 채택 전에는 기존 안내를 따릅니다.
+[계획 목차](../README.md#계획안-찾기) · [실행 순서](organization-review.md#실행-순서와-선행-조건) · [성과 집계](semester-continuity.md)
+
+**Part A · 검토용 · 미시행** — INHA OSS의 운영 제안입니다. 채택 전에는 기존 안내를 따릅니다.
 
 **인하대학교 오픈소스 커뮤니티 · Inha Open Source Community (INHA OSS)**
 
