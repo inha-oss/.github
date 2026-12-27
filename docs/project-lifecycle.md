@@ -27,12 +27,18 @@
 
 다시 개발하려면 [협업 제안](https://github.com/inha-oss/.github/issues/new?template=collaboration.yml)에 **저장소 주소, 이어갈 기능, 새 담당 역할, 이전 데이터 처리 계획**을 남기세요. 관리자는 권리와 필요한 원본을 확인한 뒤 보관 해제 또는 허용된 별도 프로젝트 진행을 결정합니다. 재개한 프로젝트는 빌드와 핵심 동작을 검증하기 전까지 정비 상태로 안내합니다.
 
+## 2023 스승의 날
+
+미래융합대학 학생들이 교수님께 감사의 마음을 편지로 전한 행사입니다. 2023년 5월 15일은 스승의 날 기념일이며 실제 접수 시작일이나 마감일이 아닙니다. 행사와 메시지 접수, 별도 감사 게시판의 운영·지원을 종료했습니다.
+
+조직은 행사 취지와 종료 사실만 안내합니다. 홈페이지로 편지, 명단, 사진이나 계정 정보를 옮기지 않았습니다. 과거 글의 개인정보 문제는 [비공개 제보 안내](../SECURITY.md)를 먼저 확인하세요. 공개 이슈에 본문이나 개인정보를 적지 마세요.
+
 ## 라이선스와 원본 확인
 
 | 대상 | 공개본에서 확인한 조건 |
 | :--- | :--- |
-| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher/blob/HEAD/LICENSE), [2023 스승의 날 행사 기록(Jekyll 브랜치)](https://github.com/inha-oss/inha-professor-appreciation/blob/archive/2023-teachers-day/LICENSE) | MIT |
+| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher/blob/HEAD/LICENSE) | MIT |
 | [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator/blob/HEAD/LICENSE) | ISC |
-| 조직 안내, 홈페이지, 교수님께 감사 한마디 | 루트에 별도 LICENSE 파일을 확인하지 못했습니다. 재사용·재배포 전 권리자에게 허용 범위를 확인합니다. |
+| 조직 안내, 홈페이지 | 루트에 별도 LICENSE 파일을 확인하지 못했습니다. 재사용·재배포 전 권리자에게 허용 범위를 확인합니다. |
 
 배포할 버전의 라이선스 원문을 기준으로 저작권과 허가 고지를 보존합니다. 포크는 원본 링크와 변경점을 남깁니다. 학교 로고, 사진, 음악, 외부 SDK, 학생이 작성한 글과 데이터는 코드 라이선스와 별도로 확인합니다. 조직 전체에 일괄 적용되는 라이선스는 없습니다.

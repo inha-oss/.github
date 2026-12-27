@@ -12,17 +12,12 @@ PROJECTS = {
     'inha-login-fetcher': 'ci',
     'inha-sugang-timetable-generator': 'deploy',
     'inha-oss.github.io': 'check',
-    'inha-professor-appreciation': 'check',
     '.github': 'validate',
 }
 
 
-# The Flask main branch retains the independent Jekyll project's ancestry.
-ARCHIVES = {'inha-professor-appreciation': 'archive/2023-teachers-day'}
-
-
-def commits(repo, start, end, branch='main'):
-    query = urlencode(dict(sha=branch, since=start.isoformat(), until=end.isoformat(), per_page=100))
+def commits(repo, start, end):
+    query = urlencode(dict(sha='main', since=start.isoformat(), until=end.isoformat(), per_page=100))
     pages = subprocess.check_output(['gh', 'api', '--paginate', '--slurp',
                                      f'repos/inha-oss/{repo}/commits?{query}'])
     seen = set()
@@ -70,10 +65,7 @@ def notes(projects, start, end, *, json_out=None):
         details.extend(['', f'## [{repo}]({base})', ''])
         groups = {label: [] for label in GROUPS}
         changes = []
-        archived = {sha for sha, _ in commits(repo, start, end, ARCHIVES[repo])} if repo in ARCHIVES else set()
         for sha, subject in commits(repo, start, end):
-            if sha in archived:
-                continue
             # Keep markup and mentions inside a single code span, including lone CRs.
             title = ' '.join(subject.replace('`', '′').splitlines()) or '제목 없음'
             label = category(subject)

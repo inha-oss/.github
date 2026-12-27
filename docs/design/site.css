@@ -78,11 +78,10 @@ h1 span { color: var(--primary); }
 .empty { padding: 32px 16px; background: var(--sky); border-radius: var(--radius); text-align: center; }
 .empty p { margin: 10px 0; }
 .empty button { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: .23em; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 article { padding: 26px 26px 16px; border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; box-shadow: var(--shadow); }
 .card-head { justify-content: space-between; color: var(--primary); --tint: var(--wash); margin-bottom: 20px; }
 .green .card-head { color: var(--accent); --tint: var(--mint); }
-.purple .card-head { color: var(--violet); --tint: var(--lilac); }
 .card-head svg { padding: 11px; width: 48px; height: 48px; background: var(--tint); border-radius: 14px; stroke-width: 1.8; }
 .card-head span { background: var(--tint); border-radius: 18px; padding: 4px 11px; font-size: .8125rem; font-weight: 700; }
 article p { margin-block: 10px 14px; flex: 1; }
@@ -110,7 +109,6 @@ nav a:hover, .github:hover, footer a:hover, .cards a:hover, .resources a:hover, 
   .hero a:hover { transform: translateY(-2px); }
 }
 @media (max-width: 1023px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bar { gap: 22px; }
   nav { gap: 16px; font-size: .9375rem; }
   .intro { grid-template-columns: 51% 49%; }

@@ -51,21 +51,17 @@ class ReleaseNotesTests(unittest.TestCase):
         for i in range(len(subjects)):
             self.assertEqual(report.count(f'/commit/{i:040x}'), 1)
 
-    def test_board_excludes_only_shared_archive_commits_not_matching_subjects(self):
+    def test_matching_subjects_do_not_hide_distinct_commits(self):
         start = datetime(2026, 1, 1, tzinfo=timezone.utc)
         def change(key):
             return dict(sha=key * 40, parents=[{}],
                         commit=dict(committer=dict(date=start.isoformat()), message='feat: 검색'))
 
-        def history(command):
-            if 'sha=archive%2F2023-teachers-day' in command[-1]:
-                return json.dumps([[change('a'), change('c')]])
-            return json.dumps([[change('a'), change('b')]])
-
-        with patch('subprocess.check_output', side_effect=history):
-            report = notes(['inha-professor-appreciation'], start, start + timedelta(days=7))
-        self.assertIn('| 1 | 0 | [확인]', report)
-        self.assertEqual(report.count('/commit/'), 1)
+        with patch('subprocess.check_output', return_value=json.dumps([[change('a'), change('b')]])):
+            report = notes(['inha-oss.github.io'], start, start + timedelta(days=7))
+        self.assertIn('| 2 | 0 | [확인]', report)
+        self.assertEqual(report.count('/commit/'), 2)
+        self.assertIn('/commit/' + 'a' * 40, report)
         self.assertIn('/commit/' + 'b' * 40, report)
 
     def test_empty_week_is_explicit(self):
@@ -77,25 +73,23 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_json_and_markdown_share_history_without_publishing_titles_in_json(self):
         start = datetime(2026, 1, 5, tzinfo=timezone.utc)
         end = start + timedelta(days=7)
-        archived = ('a' * 40, 'feat: archived')
         live = ('b' * 40, 'feat(api)!: @team <img>')
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / 'notes.json'
-            with patch('release_notes.commits', side_effect=[[archived], [archived, live], []]):
-                report = notes(['inha-professor-appreciation', '.github'], start, end, json_out=target)
+            with patch('release_notes.commits', side_effect=[[live], []]):
+                report = notes(['inha-oss.github.io', '.github'], start, end, json_out=target)
             raw = target.read_text(encoding='utf-8')
         data = json.loads(raw)
         self.assertEqual((data['start'], data['end']), (start.isoformat(), end.isoformat()))
         self.assertTrue(data['end_exclusive'])
-        board, empty = data['projects']
-        self.assertEqual(board['commits'], [dict(sha=live[0], category='호환성 변경')])
-        self.assertEqual(board['counts']['호환성 변경'], 1)
-        self.assertEqual((board['total'], board['breaking']), (1, 1))
+        site, empty = data['projects']
+        self.assertEqual(site['commits'], [dict(sha=live[0], category='호환성 변경')])
+        self.assertEqual(site['counts']['호환성 변경'], 1)
+        self.assertEqual((site['total'], site['breaking']), (1, 1))
         self.assertEqual((empty['total'], empty['commits']), (0, []))
         self.assertIn('| 1 | 1 | [확인]', report)
         self.assertIn('@team', report)
         self.assertNotIn('@team', raw)
-        self.assertNotIn(archived[0], raw)
 
     def test_summary_counts_only_each_projects_changes(self):
         records = [[('a' * 40, 'feat(cli)!: output'), ('b' * 40, 'test: CLI')], []]
