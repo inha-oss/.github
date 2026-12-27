@@ -17,12 +17,25 @@
         "kind": { "const": "project" },
         "status": { "enum": ["live", "maintenance", "development", "reference", "read-only"] },
         "repository": { "type": "string", "pattern": "^https://github\\.com/inha-oss/[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
-        "service": { "$ref": "#/$defs/link" }
+        "service": { "$ref": "#/$defs/link" },
+        "availability": { "enum": ["ok", "degraded", "down"] },
+        "notice": { "$ref": "#/$defs/text", "maxLength": 120 },
+        "support": { "$ref": "#/$defs/link" }
       },
       "required": ["status", "repository"],
       "if": { "properties": { "status": { "const": "live" } } },
       "then": { "required": ["service"] },
-      "else": { "not": { "required": ["service"] } }
+      "else": { "not": { "anyOf": [{ "required": ["service"] }, { "required": ["availability"] }] } },
+      "allOf": [
+        {
+          "if": {
+            "required": ["availability"],
+            "properties": { "availability": { "enum": ["degraded", "down"] } }
+          },
+          "then": { "required": ["notice", "support"] },
+          "else": { "not": { "anyOf": [{ "required": ["notice"] }, { "required": ["support"] }] } }
+        }
+      ]
     },
     {
       "properties": {
