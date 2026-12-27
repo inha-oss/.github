@@ -3,10 +3,22 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from release_notes import notes
+from release_notes import job_summary, notes
 
 
 class ReleaseNotesTests(unittest.TestCase):
+    def test_summary_byte_limit_counts_korean_and_trailing_newline(self):
+        table = '# 초안\n\n| 프로젝트 | 변경 |\n| 게시판 | 1 |'
+        prefix = table + '\n\n## 게시판\n'
+        room = 1024 * 1024 - 1 - len(prefix.encode())
+        exact = prefix + '글' * (room // 3) + 'x' * (room % 3)
+        self.assertEqual(job_summary(exact), exact)
+        compact = job_summary(exact + 'x')
+        self.assertTrue(compact.startswith(table))
+        self.assertNotIn('## 게시판', compact)
+        self.assertIn('notes.md', compact)
+        self.assertLess(len(compact.encode()), 1024 * 1024)
+
     def test_direct_commits_pagination_duplicate_merge_and_exclusive_end(self):
         start = datetime(2026, 1, 5, tzinfo=timezone.utc)
         end = start + timedelta(days=7)

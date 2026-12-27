@@ -87,11 +87,20 @@ def notes(projects, start, end):
     return '\n'.join(lines)
 
 
+def job_summary(report):
+    # GitHub limits each step's summary to 1 MiB, including the final newline.
+    if len(report.encode('utf-8')) < 1024 * 1024:
+        return report
+    overview, _, _ = report.partition('\n## ')
+    return overview.rstrip() + '\n\n전체 변경 목록은 `release-notes` 아티팩트의 `notes.md`에서 확인하세요.'
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--repo', choices=['all', *PROJECTS], default='all')
     parser.add_argument('--days', type=int, default=7)
     parser.add_argument('--previous-week', action='store_true')
+    parser.add_argument('--summary', help='Append a size-limited GitHub Actions step summary')
     args = parser.parse_args()
     if not 1 <= args.days <= 90:
         parser.error('days must be between 1 and 90')
@@ -99,4 +108,8 @@ if __name__ == '__main__':
     if args.previous_week:
         end = (end - timedelta(days=end.weekday())).replace(hour=0, minute=0)
     start = end - timedelta(days=7 if args.previous_week else args.days)
-    print(notes(PROJECTS if args.repo == 'all' else [args.repo], start, end))
+    report = notes(PROJECTS if args.repo == 'all' else [args.repo], start, end)
+    print(report)
+    if args.summary:
+        with open(args.summary, 'a', encoding='utf-8') as output:
+            print(job_summary(report), file=output)
