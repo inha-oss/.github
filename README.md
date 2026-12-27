@@ -24,6 +24,7 @@
 | 프로젝트를 시작하고 리뷰하기 | [README 작성과 개발 규칙](docs/development-guide.md) · [PR 양식](.github/PULL_REQUEST_TEMPLATE.md) |
 | 담당자 인계, 보관, 운영 재개 | [프로젝트 상태와 라이선스](docs/project-lifecycle.md) · [릴리스 절차](docs/release-policy.md) |
 | 불편한 일을 겪었거나 민감한 문제를 발견한 경우 | [행동 강령](CODE_OF_CONDUCT.md) · [보안 제보](SECURITY.md) |
+| 새 서비스의 정보 처리 기준 검토하기 (미시행 초안) | [개인정보 보호](docs/privacy-policy.md) · [보안 및 사고 대응](docs/security-policy.md) |
 
 ## 조직 안내 수정하기
 
