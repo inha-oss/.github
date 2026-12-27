@@ -122,6 +122,15 @@ def main():
     from release_notes import PROJECTS
 
     profile = documents[ROOT / 'profile/README.md']
+    workflow_path = ROOT / '.github/workflows/release-notes.yml'
+    dispatch = YAML(typ='safe').load(workflow_path)['on']['workflow_dispatch']
+    choices = dispatch['inputs']['project']['options']
+    if len(choices) != len(PROJECTS) + 1 or set(choices) != {'all', *PROJECTS}:
+        raise ValueError('Release notes choices must match the active projects exactly')
+    badges = [url for url in profile.links if url.startswith('https://github.com/inha-oss/')
+              and '/actions/workflows/' in url and '/badge.svg?' in url]
+    if len(badges) != len(PROJECTS):
+        raise ValueError('Unexpected number of project workflow badges')
     for project, workflow in PROJECTS.items():
         base = f'https://github.com/inha-oss/{project}/actions/workflows/{workflow}.yml'
         for link in (base + '/badge.svg?branch=main&event=push', base + '?query=branch%3Amain+event%3Apush'):

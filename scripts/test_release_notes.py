@@ -37,7 +37,32 @@ class ReleaseNotesTests(unittest.TestCase):
         for i in range(len(subjects)):
             self.assertEqual(report.count(f'/commit/{i:040x}'), 1)
 
+    def test_board_excludes_only_shared_archive_commits_not_matching_subjects(self):
+        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        def change(key):
+            return dict(sha=key * 40, parents=[{}],
+                        commit=dict(committer=dict(date=start.isoformat()), message='feat: 검색'))
+
+        def history(command):
+            if 'sha=archive%2F2023-teachers-day' in command[-1]:
+                return json.dumps([[change('a'), change('c')]])
+            return json.dumps([[change('a'), change('b')]])
+
+        with patch('subprocess.check_output', side_effect=history):
+            report = notes(['inha-professor-appreciation'], start, start + timedelta(days=7))
+        self.assertIn('| 1 | 0 | [확인]', report)
+        self.assertEqual(report.count('/commit/'), 1)
+        self.assertIn('/commit/' + 'b' * 40, report)
+
     def test_empty_week_is_explicit(self):
         with patch('subprocess.check_output', return_value='[[]]'):
             report = notes(['.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
         self.assertIn('이 기간의 변경이 없습니다.', report)
+        self.assertIn('| 0 | 0 | [확인]', report)
+
+    def test_summary_counts_only_each_projects_changes(self):
+        records = [[('a' * 40, 'feat(cli)!: output'), ('b' * 40, 'test: CLI')], []]
+        with patch('release_notes.commits', side_effect=records):
+            report = notes(['inha-login-fetcher', '.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
+        self.assertIn('inha-login-fetcher) | 2 | 1 | [확인](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml?', report)
+        self.assertIn('.github) | 0 | 0 | [확인](https://github.com/inha-oss/.github/actions/workflows/validate.yml?', report)

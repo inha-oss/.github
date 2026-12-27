@@ -17,8 +17,12 @@ PROJECTS = {
 }
 
 
-def commits(repo, start, end):
-    query = urlencode(dict(sha='main', since=start.isoformat(), until=end.isoformat(), per_page=100))
+# The Flask main branch retains the independent Jekyll project's ancestry.
+ARCHIVES = {'inha-professor-appreciation': 'archive/2023-teachers-day'}
+
+
+def commits(repo, start, end, branch='main'):
+    query = urlencode(dict(sha=branch, since=start.isoformat(), until=end.isoformat(), per_page=100))
     pages = subprocess.check_output(['gh', 'api', '--paginate', '--slurp',
                                      f'repos/inha-oss/{repo}/commits?{query}'])
     seen = set()
@@ -58,19 +62,28 @@ def category(subject):
 def notes(projects, start, end):
     lines = ['# INHA OSS · 릴리스 노트 초안', '',
              f'UTC {start:%Y-%m-%d %H:%M} 이상 ~ {end:%Y-%m-%d %H:%M} 미만 · main 커밋 기준 · 미게시']
+    lines.extend(['', '| 프로젝트 | 변경 | 호환성 변경 | main 검사 |', '| :--- | ---: | ---: | :--- |'])
+    details = []
     for repo in projects:
         base = f'https://github.com/inha-oss/{repo}'
-        lines.extend(['', f'## [{repo}]({base})', ''])
+        details.extend(['', f'## [{repo}]({base})', ''])
         groups = {label: [] for label in GROUPS}
+        archived = {sha for sha, _ in commits(repo, start, end, ARCHIVES[repo])} if repo in ARCHIVES else set()
         for sha, subject in commits(repo, start, end):
+            if sha in archived:
+                continue
             # Keep markup and mentions inside a single code span, including lone CRs.
             title = ' '.join(subject.replace('`', '′').splitlines()) or '제목 없음'
             groups[category(subject)].append(f'- [{sha[:10]}]({base}/commit/{sha}) · `{title}`')
-        if not any(groups.values()):
-            lines.append('이 기간의 변경이 없습니다.')
+        total = sum(map(len, groups.values()))
+        workflow = f'{base}/actions/workflows/{PROJECTS[repo]}.yml?query=branch%3Amain+event%3Apush'
+        lines.append(f'| [{repo}]({base}) | {total} | {len(groups["호환성 변경"])} | [확인]({workflow}) |')
+        if not total:
+            details.append('이 기간의 변경이 없습니다.')
         for label, entries in groups.items():
             if entries:
-                lines.extend([f'### {label} ({len(entries)})', '', *entries, ''])
+                details.extend([f'### {label} ({len(entries)})', '', *entries, ''])
+    lines.extend(details)
     return '\n'.join(lines)
 
 
