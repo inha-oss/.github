@@ -33,6 +33,22 @@
 
 코드 정비가 서비스 재개나 행사 접수를 뜻하지는 않습니다. [운영 기준과 사용 조건](https://github.com/inha-oss/.github/blob/main/docs/project-lifecycle.md)을 확인한 뒤 [개선 의견](https://github.com/inha-oss/.github/issues/new?template=feature_request.yml)을 남겨주세요.
 
+## 품질 현황
+
+배지를 누르면 각 저장소의 `main` 푸시 검사와 보고서를 볼 수 있습니다. 배지는 최근 실행 기준이며 배포나 실서비스 가용성을 뜻하지 않습니다.
+
+| 프로젝트 | 자동 검사 | 검증 범위 |
+| :--- | :--- | :--- |
+| [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator) | [![시간표 생성기 main 검사](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml?query=branch%3Amain+event%3Apush) | 검색·조합·모바일 브라우저 · [서비스](https://inha-oss.github.io/inha-sugang-timetable-generator/) |
+| [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier) | [![인하마루 알리미 main 검사](https://github.com/inha-oss/inha-fcc-notifier/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-fcc-notifier/actions/workflows/check.yml?query=branch%3Amain+event%3Apush) | 팝업·설치 ZIP · 실제 카페 제외 |
+| [감사 메시지](https://github.com/inha-oss/inha-professor-appreciation) | [![감사 메시지 main 검사](https://github.com/inha-oss/inha-professor-appreciation/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-professor-appreciation/actions/workflows/check.yml?query=branch%3Amain+event%3Apush) | 서버·임시 DB·키보드 탐색 |
+| [2023 스승의 날](https://github.com/inha-oss/2023_teacher-s_day) | [![2023 스승의 날 main 검사](https://github.com/inha-oss/2023_teacher-s_day/actions/workflows/jekyll.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/2023_teacher-s_day/actions/workflows/jekyll.yml?query=branch%3Amain+event%3Apush) | 공개 편지·검색·스크립트 없는 열람 |
+| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher) | [![계정 확인 모듈 main 검사](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) | 합성 인증·로컬 HTTPS·배포 파일 · 실제 로그인 제외 |
+| [Android 공개본](https://github.com/inha-oss/inha-univ-official-applicaiton) | [![Android 공개본 main 검사](https://github.com/inha-oss/inha-univ-official-applicaiton/actions/workflows/public.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-univ-official-applicaiton/actions/workflows/public.yml?query=branch%3Amain+event%3Apush) | 변환기·JAR·오류 안내 · 전체 APK 제외 |
+| [조직 안내](https://github.com/inha-oss/.github) | [![조직 안내 main 검사](https://github.com/inha-oss/.github/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/.github/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush) | 문서·이슈 양식·README 템플릿 |
+
+[릴리스 노트 초안](https://github.com/inha-oss/.github/actions/workflows/release-notes.yml) · [검사 기준](https://github.com/inha-oss/.github/blob/main/docs/development-guide.md) · [배포와 복구](https://github.com/inha-oss/.github/blob/main/docs/release-policy.md)
+
 ## 참여와 지원
 
 [첫 기여 안내](https://github.com/inha-oss/.github/blob/main/CONTRIBUTING.md) · [질문과 오류 접수](https://github.com/inha-oss/.github/blob/main/SUPPORT.md) · [행동 강령](https://github.com/inha-oss/.github/blob/main/CODE_OF_CONDUCT.md) · [보안 제보 안내](https://github.com/inha-oss/.github/blob/main/SECURITY.md)

@@ -1,0 +1,65 @@
+"""Print review-only notes from public main branch commits, including fast-forwards."""
+
+import argparse
+import json
+import subprocess
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlencode
+
+PROJECTS = {
+    'inha-login-fetcher': 'ci',
+    'inha-univ-official-applicaiton': 'public',
+    'inha-sugang-timetable-generator': 'deploy',
+    'inha-fcc-notifier': 'check',
+    'inha-professor-appreciation': 'check',
+    '2023_teacher-s_day': 'jekyll',
+    '.github': 'validate',
+}
+
+
+def commits(repo, start, end):
+    query = urlencode(dict(sha='main', since=start.isoformat(), until=end.isoformat(), per_page=100))
+    pages = subprocess.check_output(['gh', 'api', '--paginate', '--slurp',
+                                     f'repos/inha-oss/{repo}/commits?{query}'])
+    seen = set()
+    for page in json.loads(pages):
+        for item in page:
+            sha = item['sha']
+            if sha in seen or len(item['parents']) > 1:
+                continue
+            change = item['commit']
+            when = datetime.fromisoformat(change['committer']['date'].replace('Z', '+00:00'))
+            if start <= when < end:
+                seen.add(sha)
+                yield sha, change['message'].partition('\n')[0].strip()
+
+
+def notes(projects, start, end):
+    lines = ['# INHA OSS · 릴리스 노트 초안', '',
+             f'UTC {start:%Y-%m-%d %H:%M} 이상 ~ {end:%Y-%m-%d %H:%M} 미만 · main 커밋 기준 · 미게시']
+    for repo in projects:
+        base = f'https://github.com/inha-oss/{repo}'
+        lines.extend(['', f'## [{repo}]({base})', ''])
+        changes = list(commits(repo, start, end))
+        if not changes:
+            lines.append('이 기간의 변경이 없습니다.')
+        for sha, subject in changes:
+            # Commit titles are untrusted: keep markup and mentions inside a code span.
+            title = subject.replace('`', '′') or '제목 없음'
+            lines.append(f'- [{sha[:10]}]({base}/commit/{sha}) · `{title}`')
+    return '\n'.join(lines)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--repo', choices=['all', *PROJECTS], default='all')
+    parser.add_argument('--days', type=int, default=7)
+    parser.add_argument('--previous-week', action='store_true')
+    args = parser.parse_args()
+    if not 1 <= args.days <= 90:
+        parser.error('days must be between 1 and 90')
+    end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    if args.previous_week:
+        end = (end - timedelta(days=end.weekday())).replace(hour=0, minute=0)
+    start = end - timedelta(days=7 if args.previous_week else args.days)
+    print(notes(PROJECTS if args.repo == 'all' else [args.repo], start, end))

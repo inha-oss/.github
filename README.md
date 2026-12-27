@@ -6,6 +6,8 @@
 
 [조직 화면](#조직-화면) · [빠른 시작](#빠른-시작) · [검증](#검증) · [문의](https://github.com/inha-oss/.github/issues)
 
+[전체 프로젝트 품질 현황](profile/README.md#품질-현황) · [주간 릴리스 노트 초안](https://github.com/inha-oss/.github/actions/workflows/release-notes.yml)
+
 [조직 첫 화면](https://github.com/inha-oss)에 표시되는 소개와 인하대학교 OSS 프로젝트의 기본 협업 규칙을 관리합니다. 학생들의 프로젝트는 [저장소별 상태 안내](profile/README.md#프로젝트-둘러보기)에서 확인하세요.
 
 **[조직 참여 요청](https://github.com/inha-oss/.github/issues/new?template=join.yml) · [협업 제안](https://github.com/inha-oss/.github/issues/new?template=collaboration.yml) · [질문과 오류 접수](SUPPORT.md) · [학교 OSS 홈페이지](https://oss.inha.ac.kr/)**

@@ -1,0 +1,43 @@
+name: Release notes
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project
+        type: choice
+        options: [all, inha-login-fetcher, inha-univ-official-applicaiton, inha-sugang-timetable-generator, inha-fcc-notifier, inha-professor-appreciation, 2023_teacher-s_day, .github]
+        default: all
+      days:
+        description: Lookback in days (1–90)
+        type: number
+        default: 7
+permissions:
+  contents: read
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Collect changes without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python3 scripts/release_notes.py --previous-week > notes.md
+          else
+            python3 scripts/release_notes.py --repo "$PROJECT" --days "$DAYS" > notes.md
+          fi
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: notes.md
+          retention-days: 30
+          if-no-files-found: error

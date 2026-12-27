@@ -119,6 +119,14 @@ def check_readme_template(text):
 def main():
     documents = {path: Document(path.read_text(encoding='utf-8'))
                  for path in ROOT.rglob('*.md') if '.git' not in path.parts}
+    from release_notes import PROJECTS
+
+    profile = documents[ROOT / 'profile/README.md']
+    for project, workflow in PROJECTS.items():
+        base = f'https://github.com/inha-oss/{project}/actions/workflows/{workflow}.yml'
+        for link in (base + '/badge.svg?branch=main&event=push', base + '?query=branch%3Amain+event%3Apush'):
+            if profile.links.count(link) != 1:
+                raise ValueError(f'Missing or duplicate dashboard link: {link}')
     count = len(documents)
     check_readme_template((ROOT / 'docs/readme-template.md').read_text(encoding='utf-8'))
     check_forms(documents)

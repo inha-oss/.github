@@ -22,3 +22,4 @@ jobs:
           enable-cache: false
       - name: Check documents, artwork and issue forms
         run: uv run scripts/validate.py
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
