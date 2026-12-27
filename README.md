@@ -77,6 +77,21 @@
 
 [![INHA OSS 홈페이지 시안의 첫 기여 안내와 공개 프로젝트](docs/images/home-desktop.png)](docs/content-prototype.md)
 
+## 홈페이지 기술 설계
+
+공개 자료는 정적 HTML로 제공하고 시간표 입력은 사용자 기기 안에서만 처리하는 제안입니다. 아래 설계는 홈페이지 개설·서비스 이전·계정 수집을 승인하거나 실제 운영 환경을 구성한 것이 아닙니다.
+
+| 설계안 | 확인할 질문 |
+| :--- | :--- |
+| 29 [기술 스택과 아키텍처](docs/platform-architecture.md) | 왜 정적 사이트부터 시작하고 어떤 경우에 구조를 바꾸나요? |
+| 30 [프론트엔드와 컴포넌트](docs/frontend-architecture.md) | 화면과 계산을 어떻게 나누고 취소·부분 결과를 처리하나요? |
+| 31 [백엔드와 API](docs/service-contracts.md) | 서버 없이 어디까지 가능하며 별도 API가 필요한 때는 언제인가요? |
+| 32 [데이터베이스와 데이터 모델](docs/data-model.md) | 어떤 원고를 공개하고 어떤 정보는 저장하지 않나요? |
+| 33 [인증·인가와 계정 관리](docs/identity-access.md) | 기여·회원 자격·저장소 접근·배포 권한은 어떻게 다른가요? |
+| 34 [GitHub 연동과 자동화](docs/github-automation.md) | 외부 기여자의 검사와 운영 배포를 어떻게 분리하나요? |
+| 35 [인프라·배포와 비용](docs/hosting-costs.md) | 기존 시간표 주소를 유지하면서 운영비와 사용량을 어떻게 관리하나요? |
+| 36 [보안·성능·확장성과 장애 대응](docs/platform-reliability.md) | 무엇을 측정하고 장애가 나면 누가 어떻게 복구하나요? |
+
 ## 조직 안내 수정하기
 
 - **프로필**: [profile/README.md](profile/README.md)와 [SVG 이미지](profile/assets)를 함께 관리합니다. 조직 화면에서는 이 저장소의 `main`을 가리키는 절대 주소를 사용합니다. 새 이미지는 병합 전에는 해당 주소에서 보이지 않으므로 로컬 파일로도 확인하세요.
