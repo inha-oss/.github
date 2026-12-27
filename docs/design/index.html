@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>INHA OSS · 인하대학교 오픈소스 커뮤니티 — 홈페이지 시안</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="sprites">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.1A9.3 9.3 0 0 1 9.9 3 9.3 9.3 0 1 0 21 14.1Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" lang="en"><img src="mark.svg" width="38" height="38" alt="">INHA OSS</a>
+      <button hidden id="menu" class="icon" aria-label="메뉴" aria-expanded="false" aria-controls="links">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+      <nav id="links" aria-label="주요 메뉴">
+        <a href="#projects">프로젝트</a><a href="#join">참여 가이드</a><a href="#education">배움터</a><a href="#docs">자료실</a>
+      </nav>
+      <div class="utilities">
+        <a class="github" href="https://github.com/inha-oss" lang="en">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <button hidden id="theme" class="icon" aria-label="다크 모드" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="wrap intro">
+        <div class="copy">
+          <p class="kicker" lang="en">INHA OPEN SOURCE COMMUNITY</p>
+          <h1 id="welcome">함께 배우고,<br>함께 만들고,<br><span>다음 세대로.</span></h1>
+          <p class="summary">인하대 학생이 운영하는 자율 오픈소스 커뮤니티입니다.<br>가입하지 않아도 누구나 첫 기여를 시작할 수 있어요.</p>
+          <div class="actions">
+            <a class="primary" href="#join">첫 기여 시작하기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="secondary" href="#projects">프로젝트 둘러보기</a>
+          </div>
+        </div>
+        <img class="campus" src="campus.svg" alt="" width="640" height="460">
+      </div>
+    </section>
+    <section class="wrap block" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="projects-title">공개 프로젝트</h2>
+        <div hidden class="filters" role="group" aria-label="이용 범위">
+          <button aria-pressed="true" data-filter="all">전체</button>
+          <button aria-pressed="false" data-filter="live">바로 사용</button>
+          <button aria-pressed="false" data-filter="work">개발·정비</button>
+          <button aria-pressed="false" data-filter="archive">참고·기록</button>
+        </div>
+        <span role="status" class="sr"></span>
+      </div>
+      <div class="cards">
+        <article data-group="live" class="green">
+          <div class="card-head">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+            <span>운영 중</span>
+          </div>
+          <h3>시간표 생성기</h3>
+          <p>수업을 검색하고 가능한 시간표 조합을 브라우저에서 비교하세요.</p>
+          <div class="actions"><a href="https://inha-oss.github.io/inha-sugang-timetable-generator/">시간표 만들기 <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/inha-oss/inha-sugang-timetable-generator">저장소 <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+        </article>
+        <article data-group="work" class="gold">
+          <div class="card-head">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0c0 6 3 6 3 8H2c0-2 3-2 3-8Zm4 11q3 4 6 0M12 2V1"/></svg>
+            <span>정비 중</span>
+          </div>
+          <h3>인하마루 알리미</h3>
+          <p>카페 소식을 확인하는 브라우저 확장입니다. 설치 전 지원 범위를 확인하세요.</p>
+          <a href="https://github.com/inha-oss/inha-fcc-notifier">설치 안내 읽기 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article data-group="archive" class="purple">
+          <div class="card-head">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 6 6-2 12 5c6-7 14 1 9 7Z"/></svg>
+            <span>읽기 위주</span>
+          </div>
+          <h3>감사 메시지</h3>
+          <p>스승의 날에 감사의 마음을 모았던 프로젝트입니다. 현재는 새 글을 받지 않습니다.</p>
+          <a href="https://github.com/inha-oss/inha-professor-appreciation">프로젝트 기록 보기 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article data-group="work">
+          <div class="card-head">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM8 12l3 3 5-6"/></svg>
+            <span>개발 중</span>
+          </div>
+          <h3>계정 확인 모듈</h3>
+          <p>개발자를 위한 로그인 연동 자료입니다. 학교 공식 인증이나 재학생 확인 수단이 아닙니다.</p>
+          <a href="https://github.com/inha-oss/inha-login-fetcher">모듈 가이드 읽기 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article data-group="archive" class="purple">
+          <div class="card-head">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <span>참고용</span>
+          </div>
+          <h3>안드로이드 시간표 변환</h3>
+          <p>시간표를 캘린더 일정으로 바꾸는 과정을 살펴보세요. 설치용 앱 배포처는 아닙니다.</p>
+          <a href="https://github.com/inha-oss/inha-univ-official-applicaiton">참고 코드 보기 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <section id="join" class="band" aria-labelledby="join-title" tabindex="-1">
+      <div class="wrap block split">
+        <div>
+          <h2 id="join-title">어떻게 시작할까요?</h2>
+          <p>처음부터 코드를 쓸 필요는 없어요. 조직에 가입하지 않아도 GitHub 계정으로 의견이나 수정안을 보낼 수 있습니다.</p>
+          <p>공개 글에 학번·연락처·인증 정보를 쓰지 마세요. 정보 노출을 발견했다면 <a href="https://github.com/inha-oss/.github/blob/main/SECURITY.md">비공개 제보 안내</a>부터 확인하세요.</p>
+        </div>
+        <div>
+          <details open>
+            <summary>문서 한 문장 다듬기</summary>
+            <p>설치 안내를 따라가다 막힌 부분을 찾아보세요. 어떤 단계를 먼저 하면 되는지 한 문장으로 제안해 보세요.</p>
+            <a href="https://github.com/inha-oss/.github/blob/main/CONTRIBUTING.md">기여 가이드 읽기</a>
+          </details>
+          <details>
+            <summary>화면과 동작 점검하기</summary>
+            <p>키보드만으로 시간표를 만들 수 있나요? 막힌 단계와 기대한 결과를 정리하고, 같은 제보가 있는지 먼저 확인하세요.</p>
+            <a href="https://github.com/inha-oss/.github/issues">커뮤니티 이슈 확인하기</a>
+          </details>
+          <details>
+            <summary>코드로 개선하기</summary>
+            <p>관심 있는 프로젝트의 실행 조건을 확인하고 한 가지 문제만 고쳐 보세요. 수정 제안에는 확인한 환경과 재현 방법을 남겨 주세요.</p>
+            <a href="https://github.com/inha-oss/.github/blob/main/docs/development-guide.md">개발 가이드 읽기</a>
+          </details>
+        </div>
+      </div>
+    </section>
+    <div class="wrap block resources">
+      <section id="education" aria-labelledby="education-title" tabindex="-1">
+        <h2 id="education-title">배움터</h2>
+        <p>직접 실행해 보고 다음 사람을 위한 설명을 남겨 보세요.</p>
+        <a href="https://github.com/inha-oss/.github/blob/main/docs/readme-template.md">README 작성 양식 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/inha-oss/.github/issues/new?template=collaboration.yml">GitHub에서 스터디 제안하기 <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </section>
+      <section id="docs" aria-labelledby="docs-title" tabindex="-1">
+        <h2 id="docs-title">자료실</h2>
+        <p>현재 적용되는 안내와 검토 중인 제안을 구분해 읽어 주세요.</p>
+        <a href="https://github.com/inha-oss/.github/blob/main/CODE_OF_CONDUCT.md">행동 강령 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/inha-oss/.github/blob/main/docs/mission.md">커뮤니티 미션과 비전 · 초안 <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div><strong lang="en">INHA OSS</strong> · 홈페이지 시안<p>인하대 학생이 운영하는 자율 커뮤니티로, 학교 공식 기관이 아닙니다.</p></div>
+      <a href="https://github.com/inha-oss" lang="en">GitHub</a>
+      <a href="https://github.com/inha-oss/.github/blob/main/SUPPORT.md">문의 안내</a>
+      <a href="#top">맨 위로</a>
+    </div>
+  </footer>
+</body>
+</html>
