@@ -1,5 +1,5 @@
-name: 협업 제안하기
-description: 함께 만들 프로젝트나 도움이 필요한 작업을 학우들에게 제안합니다.
+name: "[조직] 협업 제안"
+description: 함께할 학우를 모집합니다. inha-oss/.github에서 작성해주세요.
 title: "[협업] "
 labels: ["help wanted"]
 body:
@@ -8,7 +8,8 @@ body:
       value: |
         ## 같이할 학우를 찾고 있나요?
         완성된 계획이 없어도 괜찮습니다. 하고 싶은 일과 필요한 도움부터 알려주세요.
-        이 양식은 **inha-oss/.github의 학우 협업 제안**을 위한 것입니다.
+        **작성 위치가 `inha-oss/.github`인지 확인해주세요.**
+        다른 프로젝트에서 열었다면 [조직 협업 제안으로 이동](https://github.com/inha-oss/.github/issues/new?template=collaboration.yml)해주세요.
         작성한 내용은 공개됩니다. 공개 권한이 없는 자료나 개인정보는 적지 마세요.
   - type: textarea
     id: proposal

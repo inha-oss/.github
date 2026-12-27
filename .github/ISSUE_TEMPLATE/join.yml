@@ -1,5 +1,5 @@
-name: 조직 참여하기
-description: 인하대학교 학우들의 GitHub 협업 공간에 참여를 요청합니다.
+name: "[조직] 참여 요청"
+description: inha-oss 조직 초대를 요청합니다. inha-oss/.github에서 작성해주세요.
 title: "[참여] "
 body:
   - type: markdown
@@ -7,7 +7,8 @@ body:
       value: |
         ## 함께할 학우를 환영합니다
         프로젝트나 역할이 아직 정해지지 않았어도 괜찮습니다.
-        이 양식은 **inha-oss 조직 참여 요청**을 위한 것입니다.
+        **작성 위치가 `inha-oss/.github`인지 확인해주세요.**
+        다른 프로젝트에서 이 양식을 열었다면 [조직 참여 요청으로 이동](https://github.com/inha-oss/.github/issues/new?template=join.yml)해주세요.
         관리자가 요청을 확인한 뒤 GitHub 초대를 안내합니다.
         공개 이슈이므로 학번, 이메일, 전화번호나 증빙 자료는 적지 마세요.
         초대할 GitHub 계정은 이 이슈를 작성한 계정으로 확인합니다.

@@ -1,0 +1,45 @@
+name: "[프로젝트] 오류 신고"
+description: 예상과 다르게 동작하는 기능이나 잘못된 문서를 알려주세요.
+title: "[오류] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        공개 이슈입니다. 학번, 비밀번호, 쿠키, 개인정보가 담긴 화면이나 원본 로그를 올리지 마세요.
+        보안 문제는 이 양식 대신 [보안 제보 안내](https://github.com/inha-oss/.github/blob/main/SECURITY.md)를 따라주세요.
+  - type: input
+    id: project
+    attributes:
+      label: 대상 저장소와 버전
+      description: 저장소 이름이나 주소를 적고, 알고 있다면 버전 또는 커밋을 덧붙여주세요.
+      placeholder: inha-oss/.github · 조직 프로필
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 어떤 순서로 문제가 생겼나요?
+      description: 다른 사람이 같은 화면이나 기능을 찾을 수 있도록 시작 위치와 동작을 적어주세요.
+      placeholder: 조직 프로필에서 협업 제안하기를 눌렀습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제로 일어난 일
+      placeholder: 조직 가입 양식이 열렸습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대했던 동작
+      placeholder: 함께할 학우를 모집하는 협업 양식이 열려야 합니다.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 사용 환경 (선택)
+      description: 관련이 있다면 운영체제, 브라우저, 실행 도구와 버전을 적어주세요.

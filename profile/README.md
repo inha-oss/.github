@@ -1,39 +1,41 @@
-<p>
-  <img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/banner.svg" width="100%" alt="인하대학교 OSS · Open Source Software — 코드를 나누고, 가능성을 더하다. 인하대학교 학생들의 아이디어가 함께 만드는 소프트웨어로 이어집니다." />
-</p>
+![인하대학교 OSS · 코드를 나누고, 가능성을 더하다](https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/banner.svg)
 
-인하대학교 학생 누구나 오픈소스 프로젝트와 협업에 참여할 수 있습니다.<br />
-수업, 동아리, 개인 프로젝트까지. 전공과 경험에 관계없이 동료를 찾고, 코드를 공유하고, 함께 개선해보세요.
+인하대학교 학생들이 수업과 동아리, 개인 프로젝트에서 만난 문제를 함께 풀어가는 곳입니다.  
+전공이나 개발 경험에 관계없이 기획, 디자인, 문서, 테스트로도 참여할 수 있습니다.
 
 <p>
-  <a href="https://oss.inha.ac.kr"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/homepage.svg" width="23%" alt="인하대학교 OSS 홈페이지" /></a>
-  <a href="https://github.com/inha-oss?tab=repositories"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/repositories.svg" width="23%" alt="저장소 둘러보기" /></a>
-  <a href="https://github.com/inha-oss/.github/issues/new?template=collaboration.yml"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/collaborate.svg" width="23%" alt="협업 제안하기" /></a>
-  <a href="https://github.com/inha-oss/.github/issues/new?template=join.yml"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/join.svg" width="23%" alt="조직 참여하기" /></a>
+  <a href="https://github.com/inha-oss/.github/issues/new?template=join.yml"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/join.svg" width="160" alt="조직 참여하기" /></a>
+  <a href="https://github.com/inha-oss/.github/issues/new?template=collaboration.yml"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/collaborate.svg" width="160" alt="협업 제안하기" /></a>
+  <a href="https://github.com/orgs/inha-oss/repositories"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/repositories.svg" width="160" alt="저장소 둘러보기" /></a>
+  <a href="https://oss.inha.ac.kr/"><img src="https://raw.githubusercontent.com/inha-oss/.github/main/profile/assets/homepage.svg" width="160" alt="학교 OSS 홈페이지" /></a>
 </p>
 
----
+## 어디서 시작할까요?
 
-### 이런 일이 있을 때 함께해요
+- **처음 오셨다면** [참여 요청](https://github.com/inha-oss/.github/issues/new?template=join.yml)에 간단한 소개만 남겨주세요. 관리자가 확인한 후 이슈를 작성한 계정으로 초대를 안내합니다. 프로젝트를 미리 정할 필요는 없습니다.
+- **동료를 찾고 있다면** [협업 제안](https://github.com/inha-oss/.github/issues/new?template=collaboration.yml)에 만들고 싶은 것과 필요한 도움을 적어주세요.
+- **진행 중인 일에 합류하려면** [열린 협업 제안](https://github.com/inha-oss/.github/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22)에서 관심 있는 글에 댓글을 남겨주세요. [참여 댓글 예시](https://github.com/inha-oss/.github/blob/main/docs/community-replies.md#학우의-참여-댓글)
 
-**함께할 사람이 필요할 때**<br />
-수업 팀 프로젝트, 동아리 활동, 개인 프로젝트, 같이 해결하고 싶은 문제를 제안해주세요. 하고 싶은 일과 필요한 도움을 적으면 협업을 시작하기 좋습니다.
+> 이슈와 댓글은 공개됩니다. 학번, 연락처, 비밀번호, 증빙 자료는 올리지 마세요.
 
-**같이 작업할 공간이 필요할 때**<br />
-코드와 문서를 저장소에 모으고, 이슈에서 할 일을 나누고, Pull Request로 변경 내용을 검토하세요. 각자 가능한 시간에 작업하면서도 진행 상황을 함께 볼 수 있습니다.
+## 프로젝트 둘러보기
 
-**다른 경험이 필요할 때**<br />
-개발뿐 아니라 기획, 디자인, 문서, 검토로도 참여할 수 있습니다. 서로 다른 전공과 경험, 관심 분야가 다른 학우의 작업에 도움이 될 수 있습니다.
+- **[계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher) · 개발** — 학교 계정 확인용 Python 라이브러리와 CLI입니다. 실제 계정 연동은 검증 전이며 재학 증명용이 아닙니다.
+- **[조직 안내](https://github.com/inha-oss/.github) · 운영** — 참여 신청과 협업 모집을 받고 공통 기여 안내를 관리합니다.
+- **[Android 앱 공개본](https://github.com/inha-oss/inha-univ-official-applicaiton) · 참고용 포크** — 학교 앱의 공개된 소스 일부로 현재 배포본과 다를 수 있습니다.
 
-관심 있는 협업 제안이 있다면 해당 이슈에 댓글로 참여 의사를 남겨주세요.
+### 다시 정비하는 프로젝트
 
-> 관심 있습니다! 화면 개발을 도울 수 있고, 주말에 참여 가능합니다. 먼저 함께할 작업이 있을까요?
+- [수강 시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator) — 과목별 시간표 조합 실험. 실제 신청 전 학교 시간표를 확인하세요.
+- [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier) — 미래융합대학 카페 소식을 보여주는 Chrome 확장 프로그램
+- [교수님께 감사 한마디](https://github.com/inha-oss/inha-professor-appreciation) — 스승의 날 메시지 카드 서비스
+- [2023 스승의 날](https://github.com/inha-oss/2023_teacher-s_day) — 종료된 미래융합대학 행사 기록 보존
 
-역할이 정해지지 않았어도 질문부터 시작할 수 있습니다. [다른 참여 댓글 예시](https://github.com/inha-oss/.github/blob/main/docs/community-replies.md#학우의-참여-댓글)도 참고해주세요.
+네 저장소 모두 다시 수정할 수 있습니다. 서비스 재개나 최신 데이터 제공을 뜻하지는 않습니다. [운영 기준과 사용 조건](https://github.com/inha-oss/.github/blob/main/docs/project-lifecycle.md)을 확인한 뒤 [개선 의견](https://github.com/inha-oss/.github/issues/new?template=feature_request.yml)을 남겨주세요.
 
-### 처음 오신 학우라면
+## 참여와 지원
 
-[조직 참여 요청](https://github.com/inha-oss/.github/issues/new?template=join.yml)에 간단한 소개와 관심 분야를 남겨주세요. 관리자가 확인한 뒤 초대를 안내합니다. 처음부터 프로젝트가 정해져 있지 않아도 괜찮습니다.
+[첫 기여 안내](https://github.com/inha-oss/.github/blob/main/CONTRIBUTING.md) · [질문과 오류 접수](https://github.com/inha-oss/.github/blob/main/SUPPORT.md) · [행동 강령](https://github.com/inha-oss/.github/blob/main/CODE_OF_CONDUCT.md) · [보안 제보 안내](https://github.com/inha-oss/.github/blob/main/SECURITY.md)
 
 ### 작업하다 막힐 때 꺼내 보는 자료
 
@@ -51,12 +53,12 @@
 
 **처음 한 번 설정하기**
 
-[Git을 설치](https://git-scm.com/downloads)한 뒤 자신의 이름과 이메일로 바꿔 실행하세요.
+[Git을 설치](https://git-scm.com/downloads)한 뒤 커밋에 공개할 이름과 이메일을 설정하세요. [GitHub 이메일 설정](https://github.com/settings/emails)에서 제공하는 비공개용 주소를 사용할 수 있습니다.
 
 ```sh
 # 커밋에 기록할 작성자 정보
 git config --global user.name "Hong Gildong"
-git config --global user.email "honggildong@inha.edu"
+git config --global user.email "your-address@example.com"
 ```
 
 **저장소 가져오고 작업 브랜치 만들기**
@@ -114,17 +116,3 @@ git merge main
 
 </details>
 
-<details>
-<summary>참여 안내와 문의</summary>
-
-<br />
-
-- 조직 초대는 GitHub 알림과 이메일에서 확인해주세요.
-- 학교 이메일은 [GitHub 이메일 설정](https://github.com/settings/emails)에서 추가할 수 있습니다. 기본 이메일 지정은 선택입니다.
-- 참여할 저장소의 README와 기여 안내를 먼저 확인해주세요.
-- 인하대학교 OSS 홈페이지는 [oss.inha.ac.kr](https://oss.inha.ac.kr)에서 방문할 수 있습니다.
-- GitHub 조직 참여와 협업 관련 문의나 제안은 [이슈](https://github.com/inha-oss/.github/issues)에 남겨주세요.
-- 관리자는 [답변 템플릿](https://github.com/inha-oss/.github/blob/main/docs/community-replies.md#관리자-답변-템플릿)을 참고할 수 있습니다.
-- 공개 공간에는 개인정보나 공개 권한이 없는 자료를 올리지 마세요. 코드 사용 조건은 각 저장소의 `LICENSE`를 확인해주세요.
-
-</details>

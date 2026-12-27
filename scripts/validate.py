@@ -1,0 +1,116 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "jsonschema==4.26.0",
+#     "markdown-it-py==4.4.0",
+#     "mdit-py-plugins==0.8.0",
+#     "ruamel.yaml==0.19.1",
+# ]
+# ///
+"""Check community files against the working tree, not the published main branch."""
+
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.request import urlopen
+from xml.etree import ElementTree
+
+from jsonschema import Draft7Validator
+from markdown_it import MarkdownIt
+from mdit_py_plugins.anchors import anchors_plugin
+from ruamel.yaml import YAML
+
+ROOT = Path(__file__).resolve().parents[1]
+FORMS = ROOT / '.github/ISSUE_TEMPLATE'
+REPO = 'https://github.com/inha-oss/.github'
+RAW = 'https://raw.githubusercontent.com/inha-oss/.github/main/'
+SCHEMAS = ('https://raw.githubusercontent.com/SchemaStore/schemastore/'
+           '8fcc218aed2d6dce873937c7b43de300403fdaa2/src/schemas/json/')
+MARKDOWN = MarkdownIt('commonmark').enable('table').use(anchors_plugin, max_level=6)
+
+
+class Document(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.links = []
+        self.anchors = set()
+        self.feed(MARKDOWN.render(text))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.anchors.add(attrs['id'])
+        if tag in ('a', 'img'):
+            self.links.append(attrs['href' if tag == 'a' else 'src'])
+
+
+def destination(source, url):
+    parts = urlsplit(url)
+    if not parts.scheme and not parts.netloc:
+        return source.parent / unquote(parts.path) if parts.path else source
+    for prefix in (REPO + '/blob/main/', REPO + '/tree/main/', RAW):
+        if url.startswith(prefix):
+            return ROOT / unquote(urlsplit(url[len(prefix):]).path)
+    if url.partition('?')[0] == REPO + '/issues/new':
+        template = parse_qs(parts.query, keep_blank_values=True).get('template')
+        if template:
+            return FORMS / template[0]
+    return None
+
+
+def check_forms(documents):
+    yaml = YAML(typ='safe')
+    for kind in ('config', 'forms'):
+        with urlopen(SCHEMAS + f'github-issue-{kind}.json', timeout=15) as response:
+            validator = Draft7Validator(json.load(response))
+        paths = [FORMS / 'config.yml'] if kind == 'config' else sorted(FORMS.glob('*.yml'))
+        for path in paths:
+            if kind == 'forms' and path.name == 'config.yml':
+                continue
+            form = yaml.load(path)
+            for error in validator.iter_errors(form):
+                raise ValueError(f'{path.name} {error.json_path}: {error.message}')
+            if kind == 'config':
+                doc = Document('')
+                doc.links.extend(link['url'] for link in form.get('contact_links', []))
+            else:
+                fields = form['body']
+                ids = [field['id'] for field in fields if 'id' in field]
+                if len(ids) != len(set(ids)):
+                    raise ValueError(f'{path.name}: duplicate field id')
+                doc = Document('\n\n'.join(field['attributes']['value'] for field in fields
+                                           if field['type'] == 'markdown'))
+            documents[path] = doc
+
+
+def main():
+    documents = {path: Document(path.read_text(encoding='utf-8'))
+                 for path in ROOT.rglob('*.md') if '.git' not in path.parts}
+    count = len(documents)
+    check_forms(documents)
+    for svg in (ROOT / 'profile/assets').glob('*.svg'):
+        if ElementTree.parse(svg).getroot().tag != '{http://www.w3.org/2000/svg}svg':
+            raise ValueError(f'{svg.name}: expected an SVG image')
+    errors = []
+    checked = 0
+    for source, doc in documents.items():
+        for url in doc.links:
+            target = destination(source, url)
+            if target is None:
+                continue
+            checked += 1
+            target = target.resolve()
+            anchor = unquote(urlsplit(url).fragment)
+            if (not target.is_relative_to(ROOT) or not target.exists() or
+                    (anchor and target in documents and anchor not in documents[target].anchors)):
+                errors.append(f'{source.relative_to(ROOT)}: {unquote(url)}')
+    if errors:
+        raise SystemExit('Broken references:\n' + '\n'.join(errors))
+    print(f'OK: {count} Markdown files, {len(documents) - count} issue YAML files, '
+          f'{checked} internal references and profile artwork')
+
+
+if __name__ == '__main__':
+    main()
