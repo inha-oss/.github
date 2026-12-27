@@ -10,6 +10,7 @@
 """Check community files against the working tree, not the published main branch."""
 
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -116,14 +117,37 @@ def check_readme_template(text):
             raise ValueError(f'Invalid template reference: {url}')
 
 
+def check_workflow(path, workflow):
+    def check_use(step):
+        uses = step.get('uses')
+        if uses and not uses.startswith('./') and not re.fullmatch(r'[^@\s]+@[0-9a-fA-F]{40}', uses):
+            raise ValueError(f'{path}: pin external actions and workflows to a full commit SHA: {uses}')
+
+    def read_only(permissions):
+        if not isinstance(permissions, dict) or set(permissions.values()) - {'read', 'none'}:
+            raise ValueError(f'{path}: specify read-only workflow permissions')
+
+    read_only(workflow.get('permissions'))
+    for job in workflow['jobs'].values():
+        if 'permissions' in job:
+            read_only(job['permissions'])
+        check_use(job)
+        for step in job.get('steps', ()):
+            check_use(step)
+
+
 def main():
     documents = {path: Document(path.read_text(encoding='utf-8'))
                  for path in ROOT.rglob('*.md') if '.git' not in path.parts}
     from release_notes import PROJECTS
 
     profile = documents[ROOT / 'profile/README.md']
-    workflow_path = ROOT / '.github/workflows/release-notes.yml'
-    dispatch = YAML(typ='safe').load(workflow_path)['on']['workflow_dispatch']
+    workflows = ROOT / '.github/workflows'
+    configs = {path.name: YAML(typ='safe').load(path) for path in workflows.iterdir()
+               if path.suffix in ('.yml', '.yaml')}
+    for name, config in configs.items():
+        check_workflow(name, config)
+    dispatch = configs['release-notes.yml']['on']['workflow_dispatch']
     choices = dispatch['inputs']['project']['options']
     if len(choices) != len(PROJECTS) + 1 or set(choices) != {'all', *PROJECTS}:
         raise ValueError('Release notes choices must match the active projects exactly')
