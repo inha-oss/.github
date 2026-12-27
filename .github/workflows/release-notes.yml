@@ -7,7 +7,7 @@ on:
       project:
         description: Project
         type: choice
-        options: [all, inha-login-fetcher, inha-univ-official-applicaiton, inha-sugang-timetable-generator, inha-fcc-notifier, inha-professor-appreciation, .github]
+        options: [all, inha-login-fetcher, inha-sugang-timetable-generator, inha-professor-appreciation, inha-oss.github.io, .github]
         default: all
       days:
         description: Lookback in days (1–90)

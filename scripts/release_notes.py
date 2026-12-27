@@ -10,9 +10,8 @@ from urllib.parse import urlencode
 
 PROJECTS = {
     'inha-login-fetcher': 'ci',
-    'inha-univ-official-applicaiton': 'public',
     'inha-sugang-timetable-generator': 'deploy',
-    'inha-fcc-notifier': 'check',
+    'inha-oss.github.io': 'check',
     'inha-professor-appreciation': 'check',
     '.github': 'validate',
 }
