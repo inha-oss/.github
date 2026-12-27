@@ -57,18 +57,44 @@ document.addEventListener('focusin', event => {
 
 const filters = document.querySelector('.filters');
 const options = filters.querySelectorAll('button');
-const projects = document.querySelectorAll('[data-group]');
-const result = document.querySelector('[role="status"]');
-for (const option of options) {
-  option.addEventListener('click', () => {
-    const scope = option.dataset.filter;
-    for (const other of options) other.setAttribute('aria-pressed', String(other === option));
-    let visible = 0;
-    for (const project of projects) {
-      project.hidden = scope !== 'all' && project.dataset.group !== scope;
-      if (!project.hidden) visible++;
-    }
-    result.textContent = `${option.textContent}: 프로젝트 ${visible}개`;
-  });
+const search = document.querySelector('.search');
+const input = search.querySelector('input');
+const result = search.querySelector('[role="status"]');
+const empty = document.querySelector('.empty');
+const projects = Array.from(document.querySelectorAll('[data-group]'), card => ({
+  card,
+  text: `${card.querySelector('h3').textContent} ${card.querySelector('p').textContent}`.normalize().toLowerCase(),
+}));
+let selected = filters.querySelector('[aria-pressed="true"]');
+
+function filterProjects() {
+  const query = input.value.trim().normalize().toLowerCase();
+  const scope = selected.dataset.filter;
+  let visible = 0;
+  for (const {card, text} of projects) {
+    card.hidden = (scope !== 'all' && card.dataset.group !== scope) || !text.includes(query);
+    if (!card.hidden) visible++;
+  }
+  result.textContent = `${selected.textContent} · 프로젝트 ${visible}개`;
+  empty.hidden = visible !== 0;
 }
+
+function selectScope(option) {
+  selected.setAttribute('aria-pressed', 'false');
+  selected = option;
+  selected.setAttribute('aria-pressed', 'true');
+  filterProjects();
+}
+
+for (const option of options) {
+  option.addEventListener('click', () => selectScope(option));
+}
+input.addEventListener('input', filterProjects);
+empty.querySelector('button').addEventListener('click', () => {
+  input.value = '';
+  selectScope(filters.querySelector('[data-filter="all"]'));
+  input.focus();
+});
+filterProjects();
 filters.hidden = false;
+search.hidden = false;
