@@ -1,6 +1,8 @@
-# 회원 인증·가입·온보딩 초안
+# 10. 회원 인증·가입·온보딩
 
-**운영 정책 10 · 검토용 · 미시행** — 현재는 [기여 방법](../CONTRIBUTING.md)과 [참여 신청 양식](https://github.com/inha-oss/.github/issues/new?template=join.yml)을 따릅니다. 이 양식은 공개 이슈입니다. 증빙·연락처·학교 계정 정보를 적지 마세요. 아래 비공개 인증 절차가 마련됐다는 뜻은 아닙니다.
+[계획 목차](../README.md#계획안-찾기) · [실행 순서](organization-review.md#실행-순서와-선행-조건) · [참여 대상](membership.md)
+
+**Part B · 검토용 · 미시행** — 현재는 [기여 방법](../CONTRIBUTING.md)과 [GitHub 초대 요청](https://github.com/inha-oss/.github/issues/new?template=join.yml)을 따릅니다. 이 양식은 공개 이슈입니다. 증빙·연락처·학교 계정 정보를 적지 마세요. 아래 비공개 인증 절차가 마련됐다는 뜻은 아닙니다.
 
 ## 1. 참여자가 경로를 선택합니다
 
