@@ -24,6 +24,19 @@ class ReleaseNotesTests(unittest.TestCase):
         self.assertIn('`fix: ′<img>′`', report)
         self.assertNotIn('body', report)
 
+    def test_breaking_first_and_each_commit_once_even_without_a_prefix(self):
+        subjects = ['docs: 도움말', 'feat(app): 조회', 'fix(api)!: 응답 변경', 'fix: 재시도',
+                    'CI: 설치', '공지\r### 위조', 'docs: 추가', '']
+        with patch('release_notes.commits', return_value=[(f'{i:040x}', s) for i, s in enumerate(subjects)]):
+            report = notes(['.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
+        self.assertEqual([line for line in report.splitlines() if line.startswith('### ')], [
+            '### 호환성 변경 (1)', '### 새 기능 (1)', '### 수정·성능 (1)', '### 문서 (2)',
+            '### 검증·유지보수 (1)', '### 기타 (2)'])
+        self.assertLess(report.index('docs: 도움말'), report.index('docs: 추가'))
+        self.assertIn('`제목 없음`', report)
+        for i in range(len(subjects)):
+            self.assertEqual(report.count(f'/commit/{i:040x}'), 1)
+
     def test_empty_week_is_explicit(self):
         with patch('subprocess.check_output', return_value='[[]]'):
             report = notes(['.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
