@@ -43,7 +43,11 @@ class Document(HTMLParser):
         if 'id' in attrs:
             self.anchors.add(attrs['id'])
         if tag in ('a', 'img'):
-            self.links.append(attrs['href' if tag == 'a' else 'src'])
+            attr = 'href' if tag == 'a' else 'src'
+            if attr in attrs:
+                self.links.append(attrs[attr])
+            elif tag == 'img':
+                raise ValueError('Image without a source')
 
 
 def destination(source, url):
@@ -56,7 +60,11 @@ def destination(source, url):
     if url.partition('?')[0] == REPO + '/issues/new':
         template = parse_qs(parts.query, keep_blank_values=True).get('template')
         if template:
-            return FORMS / template[0]
+            name = template[0]
+            if (len(template) != 1 or Path(name).name != name or not name.endswith(('.yml', '.yaml'))
+                    or name in ('config.yml', 'config.yaml')):
+                raise ValueError(f'Invalid issue form link: {url}')
+            return FORMS / name
     return None
 
 
@@ -65,7 +73,8 @@ def check_forms(documents):
     for kind in ('config', 'forms'):
         with urlopen(SCHEMAS + f'github-issue-{kind}.json', timeout=15) as response:
             validator = Draft7Validator(json.load(response))
-        paths = [FORMS / 'config.yml'] if kind == 'config' else sorted(FORMS.glob('*.yml'))
+        paths = [FORMS / 'config.yml'] if kind == 'config' else sorted(
+            path for path in FORMS.iterdir() if path.suffix in ('.yml', '.yaml'))
         for path in paths:
             if kind == 'forms' and path.name == 'config.yml':
                 continue
@@ -90,7 +99,7 @@ def main():
                  for path in ROOT.rglob('*.md') if '.git' not in path.parts}
     count = len(documents)
     check_forms(documents)
-    for svg in (ROOT / 'profile/assets').glob('*.svg'):
+    for svg in (*ROOT.glob('profile/assets/*.svg'), *ROOT.glob('docs/images/*.svg')):
         if ElementTree.parse(svg).getroot().tag != '{http://www.w3.org/2000/svg}svg':
             raise ValueError(f'{svg.name}: expected an SVG image')
     errors = []

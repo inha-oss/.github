@@ -24,14 +24,14 @@
 - **[조직 안내](https://github.com/inha-oss/.github) · 운영** — 참여 신청과 협업 모집을 받고 공통 기여 안내를 관리합니다.
 - **[Android 앱 공개본](https://github.com/inha-oss/inha-univ-official-applicaiton) · 참고용 포크** — 학교 앱의 공개된 소스 일부로 현재 배포본과 다를 수 있습니다.
 
-### 다시 정비하는 프로젝트
+- **[수강 시간표 생성기](https://inha-oss.github.io/inha-sugang-timetable-generator/) · 운영** — 학점과 시간에 맞는 조합을 비교하세요. [소스와 사용 방법](https://github.com/inha-oss/inha-sugang-timetable-generator) · 수강신청 전 학교의 해당 학기 시간표를 확인하세요.
 
-- [수강 시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator) — 과목별 시간표 조합 실험. 실제 신청 전 학교 시간표를 확인하세요.
+### 정비 중인 프로젝트와 행사 기록
 - [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier) — 미래융합대학 카페 소식을 보여주는 Chrome 확장 프로그램
 - [교수님께 감사 한마디](https://github.com/inha-oss/inha-professor-appreciation) — 스승의 날 메시지 카드 서비스
 - [2023 스승의 날](https://github.com/inha-oss/2023_teacher-s_day) — 종료된 미래융합대학 행사 기록 보존
 
-네 저장소 모두 다시 수정할 수 있습니다. 서비스 재개나 최신 데이터 제공을 뜻하지는 않습니다. [운영 기준과 사용 조건](https://github.com/inha-oss/.github/blob/main/docs/project-lifecycle.md)을 확인한 뒤 [개선 의견](https://github.com/inha-oss/.github/issues/new?template=feature_request.yml)을 남겨주세요.
+코드 정비가 서비스 재개나 행사 접수를 뜻하지는 않습니다. [운영 기준과 사용 조건](https://github.com/inha-oss/.github/blob/main/docs/project-lifecycle.md)을 확인한 뒤 [개선 의견](https://github.com/inha-oss/.github/issues/new?template=feature_request.yml)을 남겨주세요.
 
 ## 참여와 지원
 

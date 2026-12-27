@@ -3,7 +3,7 @@ name: Community checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'renewal/**']
   workflow_dispatch:
 
 permissions:

@@ -1,12 +1,20 @@
-![인하대학교 OSS · 코드를 나누고, 가능성을 더하다](profile/assets/banner.svg)
+![INHA OSS · Community](docs/images/cover.svg)
 
 # 인하대학교 OSS · 커뮤니티 운영
+
+**운영** · GitHub Community · Python 3.11+ · [README 템플릿](docs/readme-template.md)
+
+[조직 화면](#조직-화면) · [빠른 시작](#빠른-시작) · [검증](#검증) · [문의](https://github.com/inha-oss/.github/issues)
 
 [조직 첫 화면](https://github.com/inha-oss)에 표시되는 소개와 인하대학교 OSS 프로젝트의 기본 협업 규칙을 관리합니다. 학생들의 프로젝트는 [저장소별 상태 안내](profile/README.md#프로젝트-둘러보기)에서 확인하세요.
 
 **[조직 참여 요청](https://github.com/inha-oss/.github/issues/new?template=join.yml) · [협업 제안](https://github.com/inha-oss/.github/issues/new?template=collaboration.yml) · [질문과 오류 접수](SUPPORT.md) · [학교 OSS 홈페이지](https://oss.inha.ac.kr/)**
 
-## 필요한 안내 찾기
+## 조직 화면
+
+[![인하대학교 OSS 조직 프로필 배너](profile/assets/banner.svg)](https://github.com/inha-oss)
+
+## 빠른 시작
 
 | 하려는 일 | 읽을 자료 |
 | :--- | :--- |
@@ -21,7 +29,7 @@
 - **변경 영향**: 이 저장소는 [GitHub 기본 커뮤니티 파일](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)을 제공합니다. 자체 파일이 없는 프로젝트에 기여 안내, 행동 강령, 지원·보안 정책, PR 양식이 표시될 수 있습니다. 각 프로젝트에 명시된 규칙을 우선합니다.
 - **이슈**: 프로젝트에 자체 `ISSUE_TEMPLATE` 파일이나 설정이 없으면 [공통 양식과 선택 화면](.github/ISSUE_TEMPLATE)이 통째로 적용될 수 있습니다. 프로젝트에서 조직 가입 양식을 제외하려면 해당 프로젝트에 필요한 양식과 설정을 구성하세요. `help wanted`, `bug`, `enhancement` 라벨은 사용하는 저장소에 있어야 합니다.
 
-### 변경 확인
+## 검증
 
 [uv](https://docs.astral.sh/uv/getting-started/installation/)를 설치한 뒤 저장소 루트에서 실행합니다. 첫 실행에는 패키지와 양식 스키마를 내려받을 인터넷 연결이 필요합니다.
 
@@ -29,6 +37,6 @@
 uv run scripts/validate.py
 ```
 
-PR과 `main` 변경 시 [GitHub Actions](.github/workflows/validate.yml)에서도 같은 검사를 실행합니다. Markdown의 저장소 내부 링크·제목, 프로필 이미지, 이슈 양식과 선택 화면을 검사합니다. 외부 웹사이트의 응답, GitHub 설정, 실제 렌더링은 검사하지 않습니다.
+PR과 `main`·`renewal/` 브랜치 변경 시 [GitHub Actions](.github/workflows/validate.yml)에서도 같은 검사를 실행합니다. Markdown의 저장소 내부 링크·제목, 프로필 이미지, 이슈 양식과 선택 화면을 검사합니다. 외부 웹사이트의 응답, GitHub 설정, 실제 렌더링은 검사하지 않습니다.
 
 마지막으로 좁은 화면과 넓은 화면에서 배너 문구와 버튼을 확인하고, GitHub의 양식 미리보기에서 필수 표시와 링크 목적지를 살펴보세요. 점검용 공개 이슈나 실제 개인정보는 필요하지 않습니다.
