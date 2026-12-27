@@ -1,6 +1,8 @@
 import json
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest.mock import patch
 
 from release_notes import job_summary, notes
@@ -71,6 +73,29 @@ class ReleaseNotesTests(unittest.TestCase):
             report = notes(['.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
         self.assertIn('이 기간의 변경이 없습니다.', report)
         self.assertIn('| 0 | 0 | [확인]', report)
+
+    def test_json_and_markdown_share_history_without_publishing_titles_in_json(self):
+        start = datetime(2026, 1, 5, tzinfo=timezone.utc)
+        end = start + timedelta(days=7)
+        archived = ('a' * 40, 'feat: archived')
+        live = ('b' * 40, 'feat(api)!: @team <img>')
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / 'notes.json'
+            with patch('release_notes.commits', side_effect=[[archived], [archived, live], []]):
+                report = notes(['inha-professor-appreciation', '.github'], start, end, json_out=target)
+            raw = target.read_text(encoding='utf-8')
+        data = json.loads(raw)
+        self.assertEqual((data['start'], data['end']), (start.isoformat(), end.isoformat()))
+        self.assertTrue(data['end_exclusive'])
+        board, empty = data['projects']
+        self.assertEqual(board['commits'], [dict(sha=live[0], category='호환성 변경')])
+        self.assertEqual(board['counts']['호환성 변경'], 1)
+        self.assertEqual((board['total'], board['breaking']), (1, 1))
+        self.assertEqual((empty['total'], empty['commits']), (0, []))
+        self.assertIn('| 1 | 1 | [확인]', report)
+        self.assertIn('@team', report)
+        self.assertNotIn('@team', raw)
+        self.assertNotIn(archived[0], raw)
 
     def test_summary_counts_only_each_projects_changes(self):
         records = [[('a' * 40, 'feat(cli)!: output'), ('b' * 40, 'test: CLI')], []]
