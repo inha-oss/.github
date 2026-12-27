@@ -29,7 +29,7 @@
 
 **검토용 · 미시행** — 지금 참여하거나 제보하려면 [현행 안내](#빠른-시작)를 따르세요. 아래 번호는 문서 식별자입니다. 앞 번호를 모두 마쳐야 다음 작업을 시작하는 것은 아닙니다.
 
-[실행 순서와 선행 조건](docs/organization-review.md#실행-순서와-선행-조건) · [용어와 기준 문서](docs/organization-review.md#용어를-어떻게-구분하나요)
+[지금 할 수 있는 일](docs/organization-review.md#지금-할-수-있는-일) · [선행 조건](docs/organization-review.md#실행-순서와-선행-조건) · [필요 인원](docs/governance.md#처음-운영을-시작하는-경우) · [개발 공수](docs/delivery-roadmap.md#첫-공개에-필요한-시간) · [첫 학기 모의 운영](docs/semester-continuity.md#첫-학기-모의-운영)
 
 | 검토할 일 | 바로가기 |
 | :--- | :--- |
