@@ -37,6 +37,6 @@
 uv run scripts/validate.py
 ```
 
-PR과 `main`·`renewal/` 브랜치 변경 시 [GitHub Actions](.github/workflows/validate.yml)에서도 같은 검사를 실행합니다. Markdown의 저장소 내부 링크·제목, 프로필 이미지, 이슈 양식과 선택 화면을 검사합니다. 외부 웹사이트의 응답, GitHub 설정, 실제 렌더링은 검사하지 않습니다.
+PR과 `main`·`renewal/` 브랜치 변경 시 [GitHub Actions](.github/workflows/validate.yml)에서도 같은 검사를 실행합니다. Markdown의 저장소 내부 링크·제목, 복사용 README 템플릿의 바로가기와 참조 경로, 프로필 이미지, 이슈 양식과 선택 화면을 검사합니다. 외부 웹사이트의 응답, GitHub 설정, 실제 렌더링은 검사하지 않습니다.
 
 마지막으로 좁은 화면과 넓은 화면에서 배너 문구와 버튼을 확인하고, GitHub의 양식 미리보기에서 필수 표시와 링크 목적지를 살펴보세요. 점검용 공개 이슈나 실제 개인정보는 필요하지 않습니다.

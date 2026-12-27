@@ -96,10 +96,31 @@ def check_forms(documents):
             documents[path] = doc
 
 
+def check_readme_template(text):
+    # The outer document renderer ignores links inside the copyable Markdown block.
+    samples = [token.content for token in MARKDOWN.parse(text)
+               if token.type == 'fence' and token.info == 'markdown']
+    if len(samples) != 1:
+        raise ValueError('Expected one copyable Markdown template')
+    sample = Document(samples[0])
+    sections = {'#실행-화면', '#빠른-시작', '#검증'}
+    local = {unquote(url) for url in sample.links if url.startswith('#')}
+    if not sections.issubset(local) or any(url[1:] not in sample.anchors for url in local):
+        raise ValueError('Broken navigation in the README template')
+    for url in sample.links:
+        target = destination(ROOT / 'README.md', url)
+        if target is None or url == 'docs/images/preview.webp':
+            continue
+        target = target.resolve()
+        if not target.is_relative_to(ROOT) or not target.is_file():
+            raise ValueError(f'Invalid template reference: {url}')
+
+
 def main():
     documents = {path: Document(path.read_text(encoding='utf-8'))
                  for path in ROOT.rglob('*.md') if '.git' not in path.parts}
     count = len(documents)
+    check_readme_template((ROOT / 'docs/readme-template.md').read_text(encoding='utf-8'))
     check_forms(documents)
     for svg in (*ROOT.glob('profile/assets/*.svg'), *ROOT.glob('docs/images/*.svg')):
         if ElementTree.parse(svg).getroot().tag != '{http://www.w3.org/2000/svg}svg':
