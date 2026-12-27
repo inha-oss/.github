@@ -20,7 +20,6 @@
 
 ## 프로젝트 둘러보기
 
-- **[계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher) · 개발** — 학교 계정 확인용 Python 라이브러리와 CLI입니다. 실제 계정 연동은 검증 전이며 재학 증명용이 아닙니다.
 - **[조직 안내](https://github.com/inha-oss/.github) · 운영** — 참여 신청과 협업 모집을 받고 공통 기여 안내를 관리합니다.
 - **[INHA OSS 홈페이지](https://inha-oss.github.io/) · 운영** — 프로젝트, 소식, 행사 일정과 첫 기여 안내를 제공합니다. [홈페이지 저장소](https://github.com/inha-oss/inha-oss.github.io)
 
@@ -28,6 +27,7 @@
 
 ### 지원 종료 안내와 행사 기록
 
+- [계정 확인 모듈 지원 종료와 설치본 정리](https://inha-oss.github.io/projects/login/) — 조직 참여에 학교 비밀번호나 로그인 프로그램이 필요하지 않습니다.
 - [인하마루 알리미 사용 중단과 권한 정리](https://inha-oss.github.io/news/fcc-cafe/) — 확장 설치·지원은 종료합니다. 기존 설치본은 자동으로 삭제되지 않습니다.
 - [시간표 캘린더 내보내기](https://inha-oss.github.io/tools/timetable/) — Android 참고본의 배포를 종료합니다. 새 조합기는 XML 가져오기를 지원하지 않습니다.
 - [2023 스승의 날 · 교수님께 감사 한마디](https://inha-oss.github.io/events/teachers-day/) — 행사와 게시판 지원을 종료했습니다. 편지·참여자 명단은 홈페이지에 싣지 않습니다.
@@ -42,7 +42,6 @@
 | :--- | :--- | :--- |
 | [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator) | [![시간표 생성기 main 검사](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml?query=branch%3Amain+event%3Apush) | 검색·조합·모바일 브라우저 · [서비스](https://inha-oss.github.io/inha-sugang-timetable-generator/) |
 | [홈페이지](https://github.com/inha-oss/inha-oss.github.io) | [![홈페이지 main 검사](https://github.com/inha-oss/inha-oss.github.io/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-oss.github.io/actions/workflows/check.yml?query=branch%3Amain+event%3Apush) | 정적 빌드·링크·브라우저 검사 · [변경 이력](https://inha-oss.github.io/changes/) |
-| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher) | [![계정 확인 모듈 main 검사](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) | 합성 인증·로컬 HTTPS·배포 파일 · 실제 로그인 제외 |
 | [조직 안내](https://github.com/inha-oss/.github) | [![조직 안내 main 검사](https://github.com/inha-oss/.github/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/.github/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush) | 문서·이슈 양식·README 템플릿 |
 
 [릴리스 노트 초안](https://github.com/inha-oss/.github/actions/workflows/release-notes.yml) · [검사 기준](https://github.com/inha-oss/.github/blob/main/docs/development-guide.md) · [배포와 복구](https://github.com/inha-oss/.github/blob/main/docs/release-policy.md)

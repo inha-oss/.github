@@ -94,6 +94,6 @@ class ReleaseNotesTests(unittest.TestCase):
     def test_summary_counts_only_each_projects_changes(self):
         records = [[('a' * 40, 'feat(cli)!: output'), ('b' * 40, 'test: CLI')], []]
         with patch('release_notes.commits', side_effect=records):
-            report = notes(['inha-login-fetcher', '.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
-        self.assertIn('inha-login-fetcher) | 2 | 1 | [확인](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml?', report)
+            report = notes(['inha-sugang-timetable-generator', '.github'], datetime(2026, 1, 1), datetime(2026, 1, 8))
+        self.assertIn('inha-sugang-timetable-generator) | 2 | 1 | [확인](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml?', report)
         self.assertIn('.github) | 0 | 0 | [확인](https://github.com/inha-oss/.github/actions/workflows/validate.yml?', report)

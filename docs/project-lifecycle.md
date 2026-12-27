@@ -27,6 +27,12 @@
 
 다시 개발하려면 [협업 제안](https://github.com/inha-oss/.github/issues/new?template=collaboration.yml)에 **저장소 주소, 이어갈 기능, 새 담당 역할, 이전 데이터 처리 계획**을 남기세요. 관리자는 권리와 필요한 원본을 확인한 뒤 보관 해제 또는 허용된 별도 프로젝트 진행을 결정합니다. 재개한 프로젝트는 빌드와 핵심 동작을 검증하기 전까지 정비 상태로 안내합니다.
 
+## 계정 확인 모듈 지원 종료
+
+학교 로그인용 Python 패키지와 명령줄 도구의 지원 및 GitHub 배포를 종료합니다. 기존 설치본이나 별도의 PyPI 배포본은 자동으로 삭제되지 않습니다. [설치본과 자동화 정리 방법](https://inha-oss.github.io/projects/login/)을 확인하세요. 기존 코드의 MIT 고지는 보존해야 합니다.
+
+[조직 참여](https://inha-oss.github.io/join/#eligibility)에 학교 로그인은 필요하지 않습니다. 학교 비밀번호·쿠키·인증번호를 다른 사람이나 프로그램에 제공하지 마세요.
+
 ## 2023 스승의 날
 
 미래융합대학 학생들이 교수님께 감사의 마음을 편지로 전한 행사입니다. 2023년 5월 15일은 스승의 날 기념일이며 실제 접수 시작일이나 마감일이 아닙니다. 행사와 메시지 접수, 별도 감사 게시판의 운영·지원을 종료했습니다.
@@ -37,7 +43,6 @@
 
 | 대상 | 공개본에서 확인한 조건 |
 | :--- | :--- |
-| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher/blob/HEAD/LICENSE) | MIT |
 | [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator/blob/HEAD/LICENSE) | ISC |
 | 조직 안내, 홈페이지 | 루트에 별도 LICENSE 파일을 확인하지 못했습니다. 재사용·재배포 전 권리자에게 허용 범위를 확인합니다. |
 
