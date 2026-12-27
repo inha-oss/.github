@@ -28,8 +28,7 @@
 
 ### 정비 중인 프로젝트와 행사 기록
 - [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier) — 미래융합대학 카페 소식을 보여주는 Chrome 확장 프로그램
-- [교수님께 감사 한마디](https://github.com/inha-oss/inha-professor-appreciation) — 스승의 날 메시지 카드 서비스
-- [2023 스승의 날](https://github.com/inha-oss/2023_teacher-s_day) — 종료된 미래융합대학 행사 기록 보존
+- [교수님께 감사 한마디](https://github.com/inha-oss/inha-professor-appreciation) — 스승의 날 메시지 게시판 · [2023년 행사 기록](https://github.com/inha-oss/inha-professor-appreciation/tree/archive/2023-teachers-day)
 
 코드 정비가 서비스 재개나 행사 접수를 뜻하지는 않습니다. [운영 기준과 사용 조건](https://github.com/inha-oss/.github/blob/main/docs/project-lifecycle.md)을 확인한 뒤 [개선 의견](https://github.com/inha-oss/.github/issues/new?template=feature_request.yml)을 남겨주세요.
 
@@ -42,7 +41,6 @@
 | [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator) | [![시간표 생성기 main 검사](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml?query=branch%3Amain+event%3Apush) | 검색·조합·모바일 브라우저 · [서비스](https://inha-oss.github.io/inha-sugang-timetable-generator/) |
 | [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier) | [![인하마루 알리미 main 검사](https://github.com/inha-oss/inha-fcc-notifier/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-fcc-notifier/actions/workflows/check.yml?query=branch%3Amain+event%3Apush) | 팝업·설치 ZIP · 실제 카페 제외 |
 | [감사 메시지](https://github.com/inha-oss/inha-professor-appreciation) | [![감사 메시지 main 검사](https://github.com/inha-oss/inha-professor-appreciation/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-professor-appreciation/actions/workflows/check.yml?query=branch%3Amain+event%3Apush) | 서버·임시 DB·키보드 탐색 |
-| [2023 스승의 날](https://github.com/inha-oss/2023_teacher-s_day) | [![2023 스승의 날 main 검사](https://github.com/inha-oss/2023_teacher-s_day/actions/workflows/jekyll.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/2023_teacher-s_day/actions/workflows/jekyll.yml?query=branch%3Amain+event%3Apush) | 공개 편지·검색·스크립트 없는 열람 |
 | [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher) | [![계정 확인 모듈 main 검사](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-login-fetcher/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) | 합성 인증·로컬 HTTPS·배포 파일 · 실제 로그인 제외 |
 | [Android 공개본](https://github.com/inha-oss/inha-univ-official-applicaiton) | [![Android 공개본 main 검사](https://github.com/inha-oss/inha-univ-official-applicaiton/actions/workflows/public.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-univ-official-applicaiton/actions/workflows/public.yml?query=branch%3Amain+event%3Apush) | 변환기·JAR·오류 안내 · 전체 APK 제외 |
 | [조직 안내](https://github.com/inha-oss/.github) | [![조직 안내 main 검사](https://github.com/inha-oss/.github/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/.github/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush) | 문서·이슈 양식·README 템플릿 |

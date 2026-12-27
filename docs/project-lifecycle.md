@@ -31,7 +31,7 @@
 
 | 대상 | 공개본에서 확인한 조건 |
 | :--- | :--- |
-| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher/blob/HEAD/LICENSE), [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier/blob/HEAD/LICENSE), [2023 스승의 날](https://github.com/inha-oss/2023_teacher-s_day/blob/HEAD/LICENSE) | MIT |
+| [계정 확인 모듈](https://github.com/inha-oss/inha-login-fetcher/blob/HEAD/LICENSE), [인하마루 알리미](https://github.com/inha-oss/inha-fcc-notifier/blob/HEAD/LICENSE), [2023 스승의 날 행사 기록(Jekyll 브랜치)](https://github.com/inha-oss/inha-professor-appreciation/blob/archive/2023-teachers-day/LICENSE) | MIT |
 | [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator/blob/HEAD/LICENSE) | ISC |
 | 조직 안내, Android 앱 공개본, 교수님께 감사 한마디 | 루트에 별도 LICENSE 파일을 확인하지 못했습니다. 재사용·재배포 전 권리자에게 허용 범위를 확인합니다. |
 

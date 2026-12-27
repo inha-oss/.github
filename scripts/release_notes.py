@@ -12,7 +12,6 @@ PROJECTS = {
     'inha-sugang-timetable-generator': 'deploy',
     'inha-fcc-notifier': 'check',
     'inha-professor-appreciation': 'check',
-    '2023_teacher-s_day': 'jekyll',
     '.github': 'validate',
 }
 
