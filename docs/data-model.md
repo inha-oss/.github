@@ -1,5 +1,7 @@
 # 32. 데이터베이스와 데이터 모델
 
+[계획 목차](../README.md#계획안-찾기) · [실행 순서](organization-review.md#실행-순서와-선행-조건) · [공개 원고 스키마](public-content.schema.json)
+
 **Part E · 검토용 · 미시행** — [서비스 경계](service-contracts.md)에 따라 공개 콘텐츠의 원본은 Git, 조회 결과는 정적 HTML, 개인 시간표는 탭 메모리입니다. 첫 공개에 DB 인스턴스나 회원 테이블을 만들지 않습니다.
 
 ## 공개 원고의 데이터 계약

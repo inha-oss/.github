@@ -1,5 +1,7 @@
 # 30. 프론트엔드 구조와 컴포넌트 체계
 
+[계획 목차](../README.md#계획안-찾기) · [실행 순서](organization-review.md#실행-순서와-선행-조건) · [메시지 계약](service-contracts.md)
+
 **Part E · 검토용 · 미시행** — [기술 선택](platform-architecture.md)을 [화면별 동작](page-flows.md)으로 옮기는 규칙입니다. 아래 경로는 향후 홈페이지 저장소 기준입니다. [시안](design/index.html)은 화면 비교용이며 새 코드의 직접 의존성이 아닙니다.
 
 ## 화면이 아니라 바뀌는 이유로 나눕니다

@@ -1,6 +1,8 @@
 # 27. 반응형 UI·접근성·다크 모드
 
-**Part D · 검토용 시안** — [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/)를 목표로 합니다. 아래는 검토 항목이며 자동화 통과만으로 적합성을 선언하지 않습니다. 색과 크기는 [디자인 시스템](design-system.md)을 따릅니다.
+[계획 목차](../README.md#계획안-찾기) · [실행 순서](organization-review.md#실행-순서와-선행-조건) · [품질 검증](quality-assurance.md)
+
+**Part D · 검토용 · 미시행** — [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/)를 목표로 합니다. 아래는 검토 항목이며 자동화 통과만으로 적합성을 선언하지 않습니다. 색과 크기는 [디자인 시스템](design-system.md)을 따릅니다.
 
 ## 정보의 순서는 화면 크기에 따라 바꾸지 않습니다
 
