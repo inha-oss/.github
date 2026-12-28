@@ -9,7 +9,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 PROJECTS = {
-    'inha-sugang-timetable-generator': 'deploy',
     'inha-oss.github.io': 'check',
     '.github': 'validate',
 }

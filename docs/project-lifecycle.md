@@ -43,7 +43,7 @@
 
 | 대상 | 공개본에서 확인한 조건 |
 | :--- | :--- |
-| [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator/blob/HEAD/LICENSE) | ISC |
+| [이전 시간표 생성기](https://github.com/agrajak/my-inha-sugang)와 그 파생 코드 | [ISC 고지](https://inha-oss.github.io/timetable-isc.txt) 보존. 학교 강의 자료에는 적용되지 않습니다. |
 | 조직 안내, 홈페이지 | 루트에 별도 LICENSE 파일을 확인하지 못했습니다. 재사용·재배포 전 권리자에게 허용 범위를 확인합니다. |
 
 배포할 버전의 라이선스 원문을 기준으로 저작권과 허가 고지를 보존합니다. 포크는 원본 링크와 변경점을 남깁니다. 학교 로고, 사진, 음악, 외부 SDK, 학생이 작성한 글과 데이터는 코드 라이선스와 별도로 확인합니다. 조직 전체에 일괄 적용되는 라이선스는 없습니다.

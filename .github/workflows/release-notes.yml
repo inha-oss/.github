@@ -7,7 +7,7 @@ on:
       project:
         description: Project
         type: choice
-        options: [all, inha-sugang-timetable-generator, inha-oss.github.io, .github]
+        options: [all, inha-oss.github.io, .github]
         default: all
       days:
         description: Lookback in days (1–90)

@@ -23,7 +23,7 @@
 - **[조직 안내](https://github.com/inha-oss/.github) · 운영** — 참여 신청과 협업 모집을 받고 공통 기여 안내를 관리합니다.
 - **[INHA OSS 홈페이지](https://inha-oss.github.io/) · 운영** — 프로젝트, 소식, 행사 일정과 첫 기여 안내를 제공합니다. [홈페이지 저장소](https://github.com/inha-oss/inha-oss.github.io)
 
-- **[수강 시간표 생성기](https://inha-oss.github.io/inha-sugang-timetable-generator/) · 운영** — 학점과 시간에 맞는 조합을 비교하세요. [소스와 사용 방법](https://github.com/inha-oss/inha-sugang-timetable-generator) · 수강신청 전 학교의 해당 학기 시간표를 확인하세요.
+- **[수강 시간표 조합기](https://inha-oss.github.io/tools/timetable/) · 홈페이지 도구** — 직접 입력하거나 이용이 허용된 강의 파일에서 분반을 찾아 비교하세요. 자동 목록 갱신은 종료했습니다. [이전 안내와 사용 방법](https://inha-oss.github.io/projects/timetable/)
 
 ### 지원 종료 안내와 행사 기록
 
@@ -40,7 +40,6 @@
 
 | 프로젝트 | 자동 검사 | 검증 범위 |
 | :--- | :--- | :--- |
-| [시간표 생성기](https://github.com/inha-oss/inha-sugang-timetable-generator) | [![시간표 생성기 main 검사](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-sugang-timetable-generator/actions/workflows/deploy.yml?query=branch%3Amain+event%3Apush) | 검색·조합·모바일 브라우저 · [서비스](https://inha-oss.github.io/inha-sugang-timetable-generator/) |
 | [홈페이지](https://github.com/inha-oss/inha-oss.github.io) | [![홈페이지 main 검사](https://github.com/inha-oss/inha-oss.github.io/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/inha-oss.github.io/actions/workflows/check.yml?query=branch%3Amain+event%3Apush) | 정적 빌드·링크·브라우저 검사 · [변경 이력](https://inha-oss.github.io/changes/) |
 | [조직 안내](https://github.com/inha-oss/.github) | [![조직 안내 main 검사](https://github.com/inha-oss/.github/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/inha-oss/.github/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush) | 문서·이슈 양식·README 템플릿 |
 
